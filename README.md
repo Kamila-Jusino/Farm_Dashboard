@@ -25,6 +25,5 @@ Depending on what you are making, it can be a good idea to include screenshots o
 | Daniel Bockstege |  |
 | Patrick Davis |  |
 | Hao Phung |  |
-| Daniel Bockstege |  |
 | Kamila Jusino |  |
 
