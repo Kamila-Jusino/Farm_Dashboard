@@ -8,6 +8,7 @@ The Farm Dashboard is a JavaFX application that allows farmers to add, organize,
 
 ## Add your files
 
+**All code should be tested and reviewed before merging into the main branch**
 ```
 cd existing_repo
 git remote add origin https://code.rc.uab.edu/ksjusino/farmdashboard.git
