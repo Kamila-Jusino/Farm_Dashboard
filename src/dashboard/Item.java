@@ -8,7 +8,7 @@ package dashboard;
  * 
  * Implements the foundation for the Composite design pattern.
  */
-public abstract class Item {
+public abstract class Item implements ItemContainer{
     protected String name;
     protected double price;
     protected double locationX;

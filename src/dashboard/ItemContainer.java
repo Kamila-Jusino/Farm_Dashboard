@@ -2,6 +2,7 @@ package dashboard;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
 
 /**
  * Represents an item-container on the farm (e.g., Barn, Storage Building, Room).
@@ -26,23 +27,40 @@ public class ItemContainer extends Item {
     /**
      * Adds an item or item-container to this container.
      */
-    public void addItem(Item item) {
-        items.add(item);
+    public void addComponent(Item component) {
+        items.add(component);
     }
 
     /**
      * Removes an item or item-container from this container.
      */
-    public void removeItem(Item item) {
-        items.remove(item);
+    public void removeComponent(Item component) {
+        items.remove(component);
     }
 
     /**
      * Returns all items inside this container.
      */
     public List<Item> getItems() {
-        return items;
+        return Collections.unmodifiableList(items);
     }
+    
+    public void addItem(Item item) {
+    	addComponent(item);
+    }
+    
+    public void deleteItem(Item item) {
+    	removeComponent(item);
+    }
+    
+    public void addItemContainer(ItemContainer container) {
+    	addComponent(container);
+    }
+    
+    public void deleteItemContainer(ItemContainer container) {
+    	removeComponent(container);
+    }
+    
 
     // =======================
     // Command Operations
