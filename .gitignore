@@ -1,0 +1,28 @@
+# Eclipse
+.metadata/
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*.class
+
+# Eclipse Project Files
+.project
+.buildpath
+.settings/
+
+# Java build outputs
+target/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local environment files
+.env
+*.keystore
