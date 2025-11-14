@@ -2,29 +2,122 @@
 CS 420 – Software Engineering – Fall 2025  
 University of Alabama at Birmingham
 
+---
+
 ## Project Description
-The Farm Dashboard is a JavaFX application that allows farmers to add, organize, and view farm assets like livestock, buildings, and equipment through an interactive dashboard.
+FarmDashboard is a JavaFX application that allows farmers to add, organize, and view farm assets such as livestock, buildings, equipment, and supplies through an interactive dashboard interface.
 
+This project is built in:
+- Java 24
+- JavaFX
+- Eclipse IDE
+- GitLab (version control)
 
-## Add your files
+---
 
-**All code should be tested and reviewed before merging into the main branch**
+## Getting Started (For Teammates)
+
+### Cloning the Repository
+You can clone the project using HTTPS:
+
 ```
-cd existing_repo
-git remote add origin https://code.rc.uab.edu/ksjusino/farmdashboard.git
-git branch -M main
-git push -uf origin main
+https://code.rc.uab.edu/ksjusino/farmdashboard.git
 ```
 
-## Visuals (To be added at a later date)
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### Eclipse Instructions
+1. In Eclipse:  
+   File → Import → Git → Projects from Git → Clone URI
+2. Paste the URL above.
+3. Enter your GitLab username + access token.
+4. Select the `master` branch.
+5. Finish to import the project into Eclipse.
 
+---
 
-## Team members
-| Name | Role / Contribution |
-|------|----------------------|
-| Daniel Bockstege |  |
-| Patrick Davis |  |
-| Hao Phung |  |
-| Kamila Jusino |  |
+## Keeping Your Project Updated
+Before working each day:
 
+Right-click the project → Team → Pull
+
+This ensures you have the latest version before making changes.
+
+---
+
+## Making Code Changes
+
+After editing files:
+
+1. Right-click project → Team → Commit
+2. Write a meaningful commit message (ex: “Added ItemController logic”)
+3. Commit your changes locally.
+
+---
+
+## Pushing Your Changes
+After committing:
+
+Right-click project → Team → Push to Upstream
+
+Your changes will appear in the GitLab remote repository.
+
+---
+
+## Working With Branches (Recommended Method)
+Avoid breaking the `master` branch by creating feature branches.
+
+### To create a new branch:
+Team → Switch To → New Branch
+
+Examples:
+- `feature/add-drone-logic`
+- `fix/item-container-bug`
+- `ui/dashboard-layout`
+
+### After finishing your work:
+Create a Merge Request in GitLab:
+- Source: your branch  
+- Target: `master`  
+- Add a short description of what you changed.
+
+---
+
+## Files You Should NOT Commit
+These are already protected by the `.gitignore`:
+
+- `/bin/`
+- `.class` compiled files
+- `.settings/`
+- temporary or OS files
+
+Only commit source code and project files, never build output.
+
+---
+
+## Visuals (Coming Soon)
+This section will include:
+- Screenshots
+- UI previews
+- Optional demo GIFs or screen recordings
+
+---
+
+## Team Members
+
+| Name               | Role / Contribution (TBD) |
+|--------------------|----------------------------|
+| Daniel Bockstege   | TBD |
+| Patrick Davis      | Composite  |
+| Hao Phung          | Animation |
+| Kamila Jusino      | Singleton + Dashboard |
+
+Team members may update their own roles as the project progresses.
+
+---
+
+## License
+This project is for academic use under UAB course CS 420 guidelines.
+
+---
+
+## Notes
+If you need help with Git, JavaFX setup, or Eclipse configuration, reach out or check the GitLab Wiki. 
