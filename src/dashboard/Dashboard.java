@@ -47,10 +47,11 @@ public class Dashboard extends Application {
     public void start(Stage stage) throws Exception {
         this.primaryStage = stage;
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("Dashboard.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("DashBoard.fxml"));
+
         Parent root = loader.load();
 
-        Scene scene = new Scene(root, 900, 600); // a little larger for the full dashboard
+        Scene scene = new Scene(root, 1200, 800); // a little larger for the full dashboard
 
         Controller controller = loader.getController();
         controller.setScene(scene);
