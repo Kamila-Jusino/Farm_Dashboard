@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TitledPane?>
 <?import javafx.scene.control.TreeView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -11,34 +12,14 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane
-    fx:id="visualizationPane"
-    maxHeight="-Infinity"
-    maxWidth="-Infinity"
-    minHeight="-Infinity"
-    prefHeight="800.0"
-    prefWidth="1200.0"
-    style="-fx-border-width: 1; -fx-border-color: black;"
-    xmlns="http://javafx.com/javafx/24.0.1"
-    xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="dashboard.Controller">
+<BorderPane fx:id="visualizationPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="800.0" prefWidth="1200.0" style="-fx-border-width: 1; -fx-border-color: black;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dashboard.Controller">
 
    <center>
-      <AnchorPane
-         maxHeight="-Infinity"
-         maxWidth="-Infinity"
-         minHeight="-Infinity"
-         minWidth="-Infinity"
-         prefHeight="600.0"
-         prefWidth="800.0"
-         style="-fx-border-color: black;"
-         BorderPane.alignment="CENTER" />
+      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" style="-fx-border-color: black; -fx-border-width: 2;" BorderPane.alignment="CENTER" />
    </center>
 
    <left>
-      <VBox prefWidth="350.0"
-            style="-fx-border-color: black; -fx-border-width: 1;"
-            BorderPane.alignment="CENTER">
+      <VBox prefWidth="350.0" style="-fx-border-color: black; -fx-border-width: 1;" BorderPane.alignment="CENTER">
          <children>
 
             <Label text="Items / Item-Containers">
@@ -46,16 +27,10 @@
                <padding><Insets left="10.0" right="10.0" /></padding>
             </Label>
 
-            <TreeView fx:id="treeView"
-                      prefHeight="200.0"
-                      prefWidth="200.0"
-                      VBox.vgrow="ALWAYS" />
+            <TreeView fx:id="treeView" prefHeight="200.0" prefWidth="328.0" VBox.vgrow="ALWAYS" />
 
-            <VBox fx:id="vboxItemCommands"
-                  prefHeight="200.0"
-                  prefWidth="100.0"
-                  spacing="10.0">
-               <padding><Insets top="10.0" right="10.0" bottom="10.0" left="10.0" /></padding>
+            <VBox fx:id="vboxItemCommands" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+               <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
                <children>
                   <Label text="Item Command" textFill="#111111">
                      <font><Font size="14.0" /></font>
@@ -68,11 +43,8 @@
                </children>
             </VBox>
 
-            <VBox fx:id="vboxContainerCommands"
-                  prefHeight="200.0"
-                  prefWidth="100.0"
-                  spacing="10.0">
-               <padding><Insets top="10.0" right="10.0" bottom="10.0" left="10.0" /></padding>
+            <VBox fx:id="vboxContainerCommands" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+               <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
                <children>
                   <Label text="Container Commands">
                      <font><Font size="14.0" /></font>
@@ -85,28 +57,19 @@
                </children>
             </VBox>
 
-            <VBox fx:id="vboxNodeProperties"
-                  prefHeight="200.0"
-                  prefWidth="100.0"
-                  spacing="6.0">
-               <padding><Insets top="5.0" right="10.0" bottom="5.0" left="10.0" /></padding>
+            <VBox fx:id="vboxNodeProperties" prefHeight="100.0" prefWidth="100.0" spacing="6.0">
+               <padding><Insets bottom="5.0" left="10.0" right="10.0" top="5.0" /></padding>
                <children>
                   <Label text="Drone Commands">
                      <font><Font size="14.0" /></font>
                   </Label>
                   <RadioButton text="Visit Item/Item Container" />
                   <RadioButton text="Scan Farm" />
-                  <RadioButton text="RadioButton" />
-                  <RadioButton text="RadioButton" />
-                  <RadioButton text="RadioButton" />
                </children>
             </VBox>
 
-            <VBox fx:id="vboxDroneActions"
-                  prefHeight="200.0"
-                  prefWidth="100.0"
-                  spacing="10.0">
-               <padding><Insets top="10.0" right="10.0" bottom="10.0" left="10.0" /></padding>
+            <VBox fx:id="vboxDroneActions" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+               <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
                <children>
                   <Label text="Node Properties">
                      <font><Font size="14.0" /></font>
@@ -118,22 +81,31 @@
                   </TitledPane>
                </children>
             </VBox>
+            <VBox fx:id="vboxDroneActions1" layoutX="11.0" layoutY="611.0" prefHeight="250.0" prefWidth="100.0" spacing="10.0">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+               <children>
+                  <Label text="Notifications">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <TextArea prefHeight="156.0" prefWidth="328.0" />
+               </children>
+            </VBox>
 
          </children>
+         <BorderPane.margin>
+            <Insets top="0.5" />
+         </BorderPane.margin>
       </VBox>
    </left>
 
    <top>
-      <AnchorPane prefHeight="50.0"
-                  prefWidth="200.0"
-                  style="-fx-border-color: black; -fx-border-width: 2;"
-                  BorderPane.alignment="CENTER">
+      <AnchorPane prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: black; -fx-border-width: 2;" BorderPane.alignment="CENTER">
          <children>
-            <Label text="Farm Dashboard"
-                   alignment="TOP_CENTER"
-                   textAlignment="CENTER"
-                   layoutX="717.0"
-                   layoutY="12.0">
+            <Label alignment="TOP_CENTER" layoutX="717.0" layoutY="12.0" text="Farm Dashboard" textAlignment="CENTER">
                <font><Font name="System Bold" size="18.0" /></font>
             </Label>
          </children>
