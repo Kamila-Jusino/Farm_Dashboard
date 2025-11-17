@@ -1,14 +1,7 @@
 package dashboard;
 
-/**
- * Abstract base class representing a general Item on the farm.
- * 
- * Both individual farm items (e.g., tractors, cows) and item-containers
- * (e.g., barns, storage buildings) will extend this class.
- * 
- * Implements the foundation for the Composite design pattern.
- */
-public abstract class Item implements ItemContainer{
+
+public abstract class Item{
     protected String name;
     protected double price;
     protected double locationX;
@@ -27,9 +20,6 @@ public abstract class Item implements ItemContainer{
         this.height = height;
     }
 
-    // =======================
-    // Common Getters & Setters
-    // =======================
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
 
@@ -51,17 +41,9 @@ public abstract class Item implements ItemContainer{
     public double getHeight() { return height; }
     public void setHeight(double height) { this.height = height; }
 
-    // =======================
-    // Abstract Methods
-    // =======================
-    /**
-     * Displays item information (for console debug or testing).
-     */
+
     public abstract void displayInfo();
 
-    /**
-     * Visualization method placeholder.
-     * Concrete classes will implement how the item should be drawn on the dashboard.
-     */
+
     public abstract void visualize();
 }

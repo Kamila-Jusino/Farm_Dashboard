@@ -1,9 +1,5 @@
 package dashboard;
 
-/**
- * Concrete, non-container item for the farm (leaf in the Composite pattern).
- * Examples: cow, tractor, tiller, soy crop, milk storage, etc.
- */
 public class SimpleItem extends Item {
 
     public SimpleItem(String name, double price, double locationX, double locationY,
@@ -24,3 +20,4 @@ public class SimpleItem extends Item {
         System.out.println("Visualize item: " + name);
     }
 }
+
