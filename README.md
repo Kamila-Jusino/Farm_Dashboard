@@ -92,7 +92,29 @@ These are already protected by the `.gitignore`:
 Only commit source code and project files, never build output.
 
 ---
+## Configuring JavaFX (Required to Run the Project)
 
+This project includes a `/lib` folder in the repository containing all required JavaFX `.jar` files.
+
+### Step 1: Add the JavaFX JARs
+If Eclipse does not automatically load them:
+
+1. Right-click the project → **Build Path → Configure Build Path**
+2. Go to the **Libraries** tab  
+3. Select **Classpath → Add Jars…**  
+4. Choose all `.jar` files in:/lib
+
+5. Apply and Close
+
+### Step 2: Add VM Arguments (Required)
+1. Right-click the project → **Run As → Run Configurations**
+2. Select your Java application configuration  
+3. Open the **Arguments** tab  
+4. Under **VM Arguments**, paste: 
+`--module-path lib`
+`--add-modules javafx.controls,javafx.fxml`
+
+---
 ## Visuals (Coming Soon)
 This section will include:
 - Screenshots
