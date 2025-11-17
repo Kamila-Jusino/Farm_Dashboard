@@ -14,8 +14,8 @@ public class SimpleItem extends Item {
     @Override
     public void displayInfo() {
         System.out.println("Item: " + name + " ($" + price + ")");
-        System.out.println("  Loc: (" + locationX + ", " + locationY + ")");
-        System.out.println("  Size: " + length + " x " + width + " x " + height);
+        System.out.println("  Location: (" + locationX + ", " + locationY + ")");
+        System.out.println("  Dimensions: " + length + " x " + width + " x " + height);
     }
 
     @Override
