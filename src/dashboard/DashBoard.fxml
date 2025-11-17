@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
@@ -10,110 +9,169 @@
 <?import javafx.scene.control.TreeView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane fx:id="visualizationPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="800.0" prefWidth="1200.0" style="-fx-border-width: 1; -fx-border-color: black;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dashboard.Controller">
+    <center>
+        <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" style="-fx-border-color: black; -fx-border-width: 2;" BorderPane.alignment="CENTER" />
+    </center>
 
-   <center>
-      <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" style="-fx-border-color: black; -fx-border-width: 2;" BorderPane.alignment="CENTER" />
-   </center>
+    <left>
+        <VBox prefWidth="350.0" style="-fx-border-color: black; -fx-border-width: 1;" BorderPane.alignment="CENTER">
+            <children>
 
-   <left>
-      <VBox prefWidth="350.0" style="-fx-border-color: black; -fx-border-width: 1;" BorderPane.alignment="CENTER">
-         <children>
+                <Label text="Items / Item-Containers">
+                    <font><Font size="14.0" /></font>
+                    <padding><Insets left="10.0" right="10.0" /></padding>
+                </Label>
 
-            <Label text="Items / Item-Containers">
-               <font><Font size="14.0" /></font>
-               <padding><Insets left="10.0" right="10.0" /></padding>
-            </Label>
+                <TreeView fx:id="treeView" prefHeight="200.0" prefWidth="328.0" VBox.vgrow="ALWAYS" />
 
-            <TreeView fx:id="treeView" prefHeight="200.0" prefWidth="328.0" VBox.vgrow="ALWAYS" />
+                <VBox fx:id="vboxItemCommands" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                    <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                    <children>
+                        <Label text="Item Command" textFill="#111111">
+                            <font><Font size="14.0" /></font>
+                        </Label>
+                        <TitledPane fx:id="itemCommandList" prefHeight="200.0" prefWidth="200.0">
+                            <content>
+                                <ListView prefHeight="200.0" prefWidth="200.0" />
+                            </content>
+                        </TitledPane>
+                    </children>
+                </VBox>
 
-            <VBox fx:id="vboxItemCommands" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
-               <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
-               <children>
-                  <Label text="Item Command" textFill="#111111">
-                     <font><Font size="14.0" /></font>
-                  </Label>
-                  <TitledPane fx:id="itemCommandList" prefHeight="200.0" prefWidth="200.0">
-                     <content>
-                        <ListView prefHeight="200.0" prefWidth="200.0" />
-                     </content>
-                  </TitledPane>
-               </children>
-            </VBox>
+                <VBox fx:id="vboxContainerCommands" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                    <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                    <children>
+                        <Label text="Container Commands">
+                            <font><Font size="14.0" /></font>
+                        </Label>
+                        <TitledPane fx:id="containerCommandList" animated="false">
+                            <content>
+                                <ListView prefHeight="200.0" prefWidth="200.0" />
+                            </content>
+                        </TitledPane>
+                    </children>
+                </VBox>
 
-            <VBox fx:id="vboxContainerCommands" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
-               <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
-               <children>
-                  <Label text="Container Commands">
-                     <font><Font size="14.0" /></font>
-                  </Label>
-                  <TitledPane fx:id="containerCommandList" animated="false">
-                     <content>
-                        <ListView prefHeight="200.0" prefWidth="200.0" />
-                     </content>
-                  </TitledPane>
-               </children>
-            </VBox>
+                <VBox fx:id="vboxNodeProperties" prefHeight="100.0" prefWidth="100.0" spacing="6.0">
+                    <padding><Insets bottom="5.0" left="10.0" right="10.0" top="5.0" /></padding>
+                    <children>
+                        <Label text="Drone Commands">
+                            <font><Font size="14.0" /></font>
+                        </Label>
 
-            <VBox fx:id="vboxNodeProperties" prefHeight="100.0" prefWidth="100.0" spacing="6.0">
-               <padding><Insets bottom="5.0" left="10.0" right="10.0" top="5.0" /></padding>
-               <children>
-                  <Label text="Drone Commands">
-                     <font><Font size="14.0" /></font>
-                  </Label>
-                  <RadioButton fx:id="rbVisitItem" text="Visit Item/Item Container">
-                     <toggleGroup>
-                        <ToggleGroup fx:id="droneGroup" />
-                     </toggleGroup></RadioButton>
-                  <RadioButton fx:id="rbScanFarm" text="Scan Farm" toggleGroup="$droneGroup" />
-               </children>
-            </VBox>
+                        <FlowPane hgap="10.0" prefHeight="200.0" prefWidth="200.0" style="-fx-border-width: 1; -fx-border-color: black;" vgap="5.0">
+                            <children>
 
-            <VBox fx:id="vboxDroneActions" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
-               <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
-               <children>
-                  <Label text="Node Properties">
-                     <font><Font size="14.0" /></font>
-                  </Label>
-                  <TitledPane fx:id="nodePropertyList" prefHeight="200.0" prefWidth="200.0">
-                     <content>
-                        <ListView prefHeight="200.0" prefWidth="200.0" />
-                     </content>
-                  </TitledPane>
-               </children>
-            </VBox>
-            <VBox fx:id="vboxNotifications" layoutX="11.0" layoutY="611.0" prefHeight="250.0" prefWidth="100.0" spacing="10.0">
-               <padding>
-                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-               </padding>
-               <children>
-                  <Label text="Notifications">
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </Label>
-                  <TextArea fx:id="txtNotifications" prefHeight="156.0" prefWidth="328.0" />
-               </children>
-            </VBox>
+                                <RadioButton fx:id="rbVisitItem" text="Visit Item/Item Container">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="droneGroup" />
+                                    </toggleGroup>
+                                </RadioButton>
 
-         </children>
-         <BorderPane.margin>
-            <Insets top="0.5" />
-         </BorderPane.margin>
-      </VBox>
-   </left>
+                                <RadioButton fx:id="rbScanFarm" text="Scan Farm" toggleGroup="$droneGroup" />
 
-   <top>
-      <AnchorPane prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: black; -fx-border-width: 2;" BorderPane.alignment="CENTER">
-         <children>
-            <Label alignment="TOP_CENTER" layoutX="717.0" layoutY="12.0" text="Farm Dashboard" textAlignment="CENTER">
-               <font><Font name="System Bold" size="18.0" /></font>
-            </Label>
-         </children>
-      </AnchorPane>
-   </top>
+                                <RadioButton fx:id="rbCheckPest" text="Check for Pest">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="droneGroup1" />
+                                    </toggleGroup>
+                                </RadioButton>
+
+                                <RadioButton fx:id="rbCropYeild" text="Check Crop Yeild">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="droneGroup11" />
+                                    </toggleGroup>
+                                </RadioButton>
+
+                                <RadioButton fx:id="rbLifestock" layoutX="10.0" layoutY="27.0" text="Detect Lifestock">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="droneGroup111" />
+                                    </toggleGroup>
+                                </RadioButton>
+
+                                <RadioButton fx:id="rbWaterLevels" layoutX="138.0" layoutY="27.0" text="Monitor Water Levels">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="droneGroup1111" />
+                                    </toggleGroup>
+                                </RadioButton>
+
+                                <RadioButton fx:id="rbCheckFence" layoutX="10.0" layoutY="44.0" text="Check Fences">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="droneGroup11111" />
+                                    </toggleGroup>
+                                </RadioButton>
+
+                                <RadioButton fx:id="rbGenerateMap" layoutX="145.0" layoutY="44.0" text="Generate Field Map">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="droneGroup111111" />
+                                    </toggleGroup>
+                                </RadioButton>
+
+                                <RadioButton fx:id="rbTrackInventory" layoutX="10.0" layoutY="61.0" text="Track Inventory">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="droneGroup1111111" />
+                                    </toggleGroup>
+                                </RadioButton>
+
+                                <RadioButton fx:id="rbCheckTemp" layoutX="135.0" layoutY="61.0" text="Check Outside Temperature">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="droneGroup11111111" />
+                                    </toggleGroup>
+                                </RadioButton>
+
+                            </children>
+                        </FlowPane>
+                    </children>
+                </VBox>
+
+                <VBox fx:id="vboxDroneActions" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                    <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                    <children>
+                        <Label text="Node Properties">
+                            <font><Font size="14.0" /></font>
+                        </Label>
+                        <TitledPane fx:id="nodePropertyList" prefHeight="200.0" prefWidth="200.0">
+                            <content>
+                                <ListView prefHeight="200.0" prefWidth="200.0" />
+                            </content>
+                        </TitledPane>
+                    </children>
+                </VBox>
+
+                <VBox fx:id="vboxNotifications" layoutX="11.0" layoutY="611.0" prefHeight="250.0" prefWidth="100.0" spacing="10.0">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                    <children>
+                        <Label text="Notifications">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <TextArea fx:id="txtNotifications" prefHeight="156.0" prefWidth="328.0" />
+                    </children>
+                </VBox>
+
+            </children>
+
+            <BorderPane.margin>
+                <Insets top="0.5" />
+            </BorderPane.margin>
+        </VBox>
+    </left>
+
+    <top>
+        <AnchorPane prefHeight="50.0" prefWidth="200.0" style="-fx-border-color: black; -fx-border-width: 2;" BorderPane.alignment="CENTER">
+            <children>
+                <Label alignment="TOP_CENTER" layoutX="717.0" layoutY="12.0" text="Farm Dashboard" textAlignment="CENTER">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+            </children>
+        </AnchorPane>
+    </top>
 
 </BorderPane>
