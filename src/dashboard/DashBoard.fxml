@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
@@ -23,19 +24,16 @@
             <children>
 
                 <Label text="Items / Item-Containers">
-                    <font><Font size="14.0" /></font>
                     <padding><Insets left="10.0" right="10.0" /></padding>
                 </Label>
 
                 <TreeView fx:id="treeView" prefHeight="200.0" prefWidth="328.0" VBox.vgrow="ALWAYS" />
 
-                <VBox fx:id="vboxItemCommands" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
-                    <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                <VBox fx:id="vboxItemCommands" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+                    <padding><Insets bottom="5.0" left="5.0" right="5.0" top="5.0" /></padding>
                     <children>
-                        <Label text="Item Command" textFill="#111111">
-                            <font><Font size="14.0" /></font>
-                        </Label>
-                        <TitledPane fx:id="itemCommandList" prefHeight="200.0" prefWidth="200.0">
+                        <Label text="Item Command" textFill="#111111" />
+                        <TitledPane fx:id="itemCommandList" prefHeight="250.0" prefWidth="200.0">
                             <content>
                                 <ListView prefHeight="200.0" prefWidth="200.0" />
                             </content>
@@ -43,12 +41,10 @@
                     </children>
                 </VBox>
 
-                <VBox fx:id="vboxContainerCommands" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
-                    <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                <VBox fx:id="vboxContainerCommands" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+                    <padding><Insets bottom="5.0" left="5.0" right="5.0" top="5.0" /></padding>
                     <children>
-                        <Label text="Container Commands">
-                            <font><Font size="14.0" /></font>
-                        </Label>
+                        <Label text="Container Commands" />
                         <TitledPane fx:id="containerCommandList" animated="false">
                             <content>
                                 <ListView prefHeight="200.0" prefWidth="200.0" />
@@ -58,11 +54,9 @@
                 </VBox>
 
                 <VBox fx:id="vboxNodeProperties" prefHeight="100.0" prefWidth="100.0" spacing="6.0">
-                    <padding><Insets bottom="5.0" left="10.0" right="10.0" top="5.0" /></padding>
+                    <padding><Insets bottom="5.0" left="10.0" right="5.0" top="5.0" /></padding>
                     <children>
-                        <Label text="Drone Commands">
-                            <font><Font size="14.0" /></font>
-                        </Label>
+                        <Label text="Drone Commands" />
 
                         <FlowPane hgap="10.0" prefHeight="200.0" prefWidth="200.0" style="-fx-border-width: 1; -fx-border-color: black;" vgap="5.0">
                             <children>
@@ -75,84 +69,42 @@
 
                                 <RadioButton fx:id="rbScanFarm" text="Scan Farm" toggleGroup="$droneGroup" />
 
-                                <RadioButton fx:id="rbCheckPest" text="Check for Pest">
-                                    <toggleGroup>
-                                        <ToggleGroup fx:id="droneGroup1" />
-                                    </toggleGroup>
-                                </RadioButton>
+                                <RadioButton fx:id="rbCheckPest" text="Check for Pest" toggleGroup="$droneGroup" />
 
-                                <RadioButton fx:id="rbCropYeild" text="Check Crop Yeild">
-                                    <toggleGroup>
-                                        <ToggleGroup fx:id="droneGroup11" />
-                                    </toggleGroup>
-                                </RadioButton>
+                                <RadioButton fx:id="rbCropYeild" text="Check Crop Yeild" toggleGroup="$droneGroup" />
 
-                                <RadioButton fx:id="rbLifestock" layoutX="10.0" layoutY="27.0" text="Detect Lifestock">
-                                    <toggleGroup>
-                                        <ToggleGroup fx:id="droneGroup111" />
-                                    </toggleGroup>
-                                </RadioButton>
+                                <RadioButton fx:id="rbLifestock" layoutX="10.0" layoutY="27.0" text="Detect Lifestock" toggleGroup="$droneGroup" />
 
-                                <RadioButton fx:id="rbWaterLevels" layoutX="138.0" layoutY="27.0" text="Monitor Water Levels">
-                                    <toggleGroup>
-                                        <ToggleGroup fx:id="droneGroup1111" />
-                                    </toggleGroup>
-                                </RadioButton>
+                                <RadioButton fx:id="rbWaterLevels" layoutX="138.0" layoutY="27.0" text="Monitor Water Levels" toggleGroup="$droneGroup" />
 
-                                <RadioButton fx:id="rbCheckFence" layoutX="10.0" layoutY="44.0" text="Check Fences">
-                                    <toggleGroup>
-                                        <ToggleGroup fx:id="droneGroup11111" />
-                                    </toggleGroup>
-                                </RadioButton>
+                                <RadioButton fx:id="rbCheckFence" layoutX="10.0" layoutY="44.0" text="Check Fences" toggleGroup="$droneGroup" />
 
-                                <RadioButton fx:id="rbGenerateMap" layoutX="145.0" layoutY="44.0" text="Generate Field Map">
-                                    <toggleGroup>
-                                        <ToggleGroup fx:id="droneGroup111111" />
-                                    </toggleGroup>
-                                </RadioButton>
+                                <RadioButton fx:id="rbGenerateMap" layoutX="145.0" layoutY="44.0" text="Generate Field Map" toggleGroup="$droneGroup" />
 
-                                <RadioButton fx:id="rbTrackInventory" layoutX="10.0" layoutY="61.0" text="Track Inventory">
-                                    <toggleGroup>
-                                        <ToggleGroup fx:id="droneGroup1111111" />
-                                    </toggleGroup>
-                                </RadioButton>
+                                <RadioButton fx:id="rbTrackInventory" layoutX="10.0" layoutY="61.0" text="Track Inventory" toggleGroup="$droneGroup" />
 
-                                <RadioButton fx:id="rbCheckTemp" layoutX="135.0" layoutY="61.0" text="Check Outside Temperature">
-                                    <toggleGroup>
-                                        <ToggleGroup fx:id="droneGroup11111111" />
-                                    </toggleGroup>
-                                </RadioButton>
+                                <RadioButton fx:id="rbCheckTemp" layoutX="135.0" layoutY="61.0" text="Check Outside Temperature" toggleGroup="$droneGroup" />
 
                             </children>
                         </FlowPane>
                     </children>
                 </VBox>
 
-                <VBox fx:id="vboxDroneActions" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
-                    <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                <VBox fx:id="vboxDroneActions" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+                    <padding><Insets bottom="5.0" left="5.0" right="5.0" top="5.0" /></padding>
                     <children>
-                        <Label text="Node Properties">
-                            <font><Font size="14.0" /></font>
-                        </Label>
-                        <TitledPane fx:id="nodePropertyList" prefHeight="200.0" prefWidth="200.0">
-                            <content>
-                                <ListView prefHeight="200.0" prefWidth="200.0" />
-                            </content>
-                        </TitledPane>
+                        <Label text="Node Properties" />
+                        <TextArea fx:id="txtNodeProperties" prefHeight="156.0" prefWidth="328.0" />
                     </children>
                 </VBox>
 
-                <VBox fx:id="vboxNotifications" layoutX="11.0" layoutY="611.0" prefHeight="250.0" prefWidth="100.0" spacing="10.0">
+                <VBox fx:id="vboxNotifications" layoutX="11.0" layoutY="611.0" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
                     <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                     </padding>
                     <children>
-                        <Label text="Notifications">
-                            <font>
-                                <Font size="14.0" />
-                            </font>
-                        </Label>
-                        <TextArea fx:id="txtNotifications" prefHeight="156.0" prefWidth="328.0" />
+                        <Label text="Notifications" />
+                  <TextArea fx:id="txtNotifications1" layoutX="20.0" layoutY="50.0" prefHeight="100.0" prefWidth="328.0" />
                     </children>
                 </VBox>
 
