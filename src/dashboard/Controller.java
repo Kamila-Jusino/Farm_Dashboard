@@ -1,14 +1,21 @@
 // File: dashboard/Controller.java
 package dashboard;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import javafx.scene.layout.VBox;
+import javafx.geometry.Insets;
+import javafx.geometry.Point2D;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
-import javafx.collections.FXCollections;
-import javafx.geometry.Insets;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import javafx.util.Duration;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -46,6 +53,9 @@ public class Controller {
 
     private TreeItem<String> currentSelectedNode;
     private Visualization visualization;   // ⭐ visualization helper
+    private Drone activeDrone;
+    private Timeline droneTimeline;
+    private static final double DRONE_SPEED_UNITS_PER_SECOND = 220.0;
 
     @FXML
     public void initialize() {
@@ -87,7 +97,7 @@ public class Controller {
     // ⭐ Re-draw the visualization whenever the farm model changes
     private void redrawVisualization() {
         if (visualization != null && farmRoot != null) {
-            visualization.clearVisual(farmRoot);
+            visualization.renderFarm(farmRoot, activeDrone);
         }
     }
 
@@ -508,7 +518,14 @@ public class Controller {
 
                 // NOTE: Assuming SimpleItem constructor exists:
                 // SimpleItem(String name, double price, double x, double y, double length, double width, double height)
-                SimpleItem newItem = new SimpleItem(name, price, x, y, length, width, height);
+                Item newItem;
+                if ("drone".equalsIgnoreCase(name)) {
+                    Drone drone = new Drone(name, price, x, y, length, width, height);
+                    newItem = drone;
+                    registerDrone(drone, container);
+                } else {
+                    newItem = new SimpleItem(name, price, x, y, length, width, height);
+                }
                 container.addItem(newItem);
 
                 TreeItem<String> newNode = new TreeItem<>(name);
@@ -628,6 +645,12 @@ public class Controller {
                 
                 treeItemMap.remove(node);
                 notify("Deleted '" + item.getName() + "'");
+
+                if (item == activeDrone) {
+                    stopDroneAnimation();
+                    activeDrone = null;
+                    notify("Drone removed from the farm.");
+                }
                 
                 // Clear selections
                 txtNodeProperties.clear();
@@ -638,16 +661,48 @@ public class Controller {
     }
 
     private void setupRadioButtons() {
-        rbVisitItem.setOnAction(e -> notify("Drone Action: Visit Item selected"));
-        rbScanFarm.setOnAction(e -> notify("Drone Action: Scan Farm selected"));
-        rbCheckPest.setOnAction(e -> notify("Drone Action: Check for Pest selected"));
-        rbCropYeild.setOnAction(e -> notify("Drone Action: Check Crop Yield selected"));
-        rbLifestock.setOnAction(e -> notify("Drone Action: Detect Livestock selected"));
-        rbWaterLevels.setOnAction(e -> notify("Drone Action: Monitor Water Levels selected"));
-        rbCheckFence.setOnAction(e -> notify("Drone Action: Check Fences selected"));
-        rbGenerateMap.setOnAction(e -> notify("Drone Action: Generate Field Map selected"));
-        rbTrackInventory.setOnAction(e -> notify("Drone Action: Track Inventory selected"));
-        rbCheckTemp.setOnAction(e -> notify("Drone Action: Check Outside Temperature selected"));
+        rbVisitItem.setOnAction(e -> handleVisitRadio());
+        rbScanFarm.setOnAction(e -> handleScanRadio());
+        rbCheckPest.setOnAction(e -> notifyUnimplemented(rbCheckPest));
+        rbCropYeild.setOnAction(e -> notifyUnimplemented(rbCropYeild));
+        rbLifestock.setOnAction(e -> notifyUnimplemented(rbLifestock));
+        rbWaterLevels.setOnAction(e -> notifyUnimplemented(rbWaterLevels));
+        rbCheckFence.setOnAction(e -> notifyUnimplemented(rbCheckFence));
+        rbGenerateMap.setOnAction(e -> notifyUnimplemented(rbGenerateMap));
+        rbTrackInventory.setOnAction(e -> notifyUnimplemented(rbTrackInventory));
+        rbCheckTemp.setOnAction(e -> notifyUnimplemented(rbCheckTemp));
+    }
+
+    private void handleVisitRadio() {
+        TreeItem<String> selectedNode = treeView.getSelectionModel().getSelectedItem();
+        if (selectedNode == null) {
+            showError("No Selection", "Select an item or container in the tree first.");
+            resetDroneCommandToggle();
+            return;
+        }
+        Item target = treeItemMap.get(selectedNode);
+        if (target == null) {
+            showError("Invalid Target", "Select a valid item or container to visit.");
+            resetDroneCommandToggle();
+            return;
+        }
+        currentSelectedNode = selectedNode;
+        animateDroneVisit(target);
+        resetDroneCommandToggle();
+    }
+
+    private void handleScanRadio() {
+        animateFarmScan();
+        resetDroneCommandToggle();
+    }
+
+    private void notifyUnimplemented(RadioButton button) {
+        notify("Command '" + button.getText() + "' is not implemented yet.");
+        resetDroneCommandToggle();
+    }
+
+    private void resetDroneCommandToggle() {
+        droneActionGroup.selectToggle(null);
     }
 
     private String buildNodePath(TreeItem<String> node) {
@@ -672,5 +727,150 @@ public class Controller {
 
     public void setScene(Scene scene) {
         // Scene setter for future use
+    }
+
+    private void registerDrone(Drone drone, ItemContainer parentContainer) {
+        if (parentContainer != null) {
+            positionDroneInsideContainer(drone, parentContainer);
+        }
+        activeDrone = drone;
+        notify("Drone '" + drone.getName() + "' is ready for missions.");
+        redrawVisualization();
+    }
+
+    private void positionDroneInsideContainer(Drone drone, ItemContainer container) {
+        double centeredX = container.getLocationX() + Math.max(0, (container.getWidth() - drone.getWidth()) / 2.0);
+        double centeredY = container.getLocationY() + Math.max(0, (container.getLength() - drone.getLength()) / 2.0);
+        drone.setLocationX(centeredX);
+        drone.setLocationY(centeredY);
+    }
+
+    private boolean ensureDroneAvailable(String action) {
+        if (activeDrone == null) {
+            showError("Drone Required", "Add a 'Drone' item (inside the Command Center) before trying to " + action + ".");
+            return false;
+        }
+        return true;
+    }
+
+    private Point2D getItemCenter(Item item) {
+        double centerX = item.getLocationX() + (item.getWidth() / 2.0);
+        double centerY = item.getLocationY() + (item.getLength() / 2.0);
+        return new Point2D(centerX, centerY);
+    }
+
+    private void updateDroneCenter(Point2D center) {
+        if (activeDrone == null) {
+            return;
+        }
+        activeDrone.setLocationX(center.getX() - (activeDrone.getWidth() / 2.0));
+        activeDrone.setLocationY(center.getY() - (activeDrone.getLength() / 2.0));
+    }
+
+    private Point2D getDroneCenter() {
+        if (activeDrone == null) {
+            return Point2D.ZERO;
+        }
+        return getItemCenter(activeDrone);
+    }
+
+    private void animateDroneVisit(Item target) {
+        if (!ensureDroneAvailable("visit an item or container")) {
+            return;
+        }
+        if (target == activeDrone) {
+            notify("Drone is already selected.");
+            return;
+        }
+
+        List<Point2D> path = new ArrayList<>();
+        path.add(getDroneCenter());
+        path.add(getItemCenter(target));
+        runDroneAnimation(path, () -> notify("Drone reached '" + target.getName() + "'."));
+    }
+
+    private void animateFarmScan() {
+        if (!ensureDroneAvailable("scan the farm")) {
+            return;
+        }
+
+        double maxX = farmRoot.getWidth();
+        double maxY = farmRoot.getLength();
+
+        List<Point2D> path = new ArrayList<>();
+        Point2D start = getDroneCenter();
+        path.add(start);
+        path.add(new Point2D(0, 0));
+        path.add(new Point2D(maxX, 0));
+        path.add(new Point2D(maxX, maxY));
+        path.add(new Point2D(0, maxY));
+        path.add(start);
+
+        runDroneAnimation(path, () -> notify("Drone scan completed."));
+    }
+
+    private void runDroneAnimation(List<Point2D> waypoints, Runnable onFinish) {
+        if (waypoints == null || waypoints.size() < 2) {
+            return;
+        }
+
+        stopDroneAnimation();
+
+        final double stepMillis = 16;
+        final double distancePerFrame = DRONE_SPEED_UNITS_PER_SECOND * (stepMillis / 1000.0);
+        final int[] segmentIndex = {0};
+        final double[] distanceAlongSegment = {0};
+
+        droneTimeline = new Timeline(new KeyFrame(Duration.millis(stepMillis), event -> {
+            int current = segmentIndex[0];
+            if (current >= waypoints.size() - 1) {
+                stopDroneAnimation();
+                if (onFinish != null) {
+                    onFinish.run();
+                }
+                return;
+            }
+
+            Point2D from = waypoints.get(current);
+            Point2D to = waypoints.get(current + 1);
+            double segmentLength = from.distance(to);
+            if (segmentLength == 0) {
+                segmentIndex[0]++;
+                distanceAlongSegment[0] = 0;
+                return;
+            }
+
+            distanceAlongSegment[0] += distancePerFrame;
+            double progress = distanceAlongSegment[0] / segmentLength;
+
+            if (progress >= 1.0) {
+                updateDroneCenter(to);
+                redrawVisualization();
+                segmentIndex[0]++;
+                distanceAlongSegment[0] = 0;
+                if (segmentIndex[0] >= waypoints.size() - 1) {
+                    stopDroneAnimation();
+                    if (onFinish != null) {
+                        onFinish.run();
+                    }
+                }
+                return;
+            }
+
+            double newX = from.getX() + (to.getX() - from.getX()) * progress;
+            double newY = from.getY() + (to.getY() - from.getY()) * progress;
+            updateDroneCenter(new Point2D(newX, newY));
+            redrawVisualization();
+        }));
+
+        droneTimeline.setCycleCount(Timeline.INDEFINITE);
+        droneTimeline.play();
+    }
+
+    private void stopDroneAnimation() {
+        if (droneTimeline != null) {
+            droneTimeline.stop();
+            droneTimeline = null;
+        }
     }
 }

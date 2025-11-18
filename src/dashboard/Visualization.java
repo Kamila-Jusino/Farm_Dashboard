@@ -4,11 +4,17 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-
+/**
+ * Responsible for rendering the farm plan view and drone marker
+ * on top of the JavaFX canvas.
+ */
 public class Visualization {
-    private Canvas canvas;
-    private double yScale;
-    private double xScale;
+    private static final double DRONE_RADIUS = 6.0;
+
+    private final Canvas canvas;
+    private final double yScale;
+    private final double xScale;
+
     public Visualization(Canvas canvas) {
         this.canvas = canvas;
         double farmWidth = 1000.0;
@@ -16,20 +22,58 @@ public class Visualization {
         this.yScale = canvas.getHeight() / farmHeight;
         this.xScale = canvas.getWidth() / farmWidth;
     }
-    public void clearVisual(ItemContainer root) {
+
+    /**
+     * Clears the canvas and draws the entire farm along with the drone marker.
+     */
+    public void renderFarm(ItemContainer root, Item drone) {
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
-        drawItems(root);
+        gc.setFill(Color.ALICEBLUE);
+        gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
+
+        if (root != null) {
+            drawItems(gc, root);
+        }
+
+        if (drone != null) {
+            drawDrone(gc, drone);
+        }
     }
-    public void drawItems(Item items) {
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-        gc.setStroke(Color.BLACK);
-        gc.strokeRect(items.getLocationX() * xScale, items.getLocationY() * yScale, items.getWidth() * xScale, items.getLength() * yScale);
-        gc.fillText(items.getName(), items.getLocationX() * xScale + 3, items.getLocationY() * yScale + 12);
-        if (items instanceof ItemContainer container) {
+
+    private void drawItems(GraphicsContext gc, Item item) {
+        if (item instanceof Drone) {
+            return; // Drone is rendered as an icon only once.
+        }
+
+        gc.setStroke(item instanceof ItemContainer ? Color.SLATEGRAY : Color.ROYALBLUE);
+        gc.setLineWidth(item instanceof ItemContainer ? 2 : 1);
+        gc.strokeRect(item.getLocationX() * xScale,
+                      item.getLocationY() * yScale,
+                      item.getWidth() * xScale,
+                      item.getLength() * yScale);
+        gc.setFill(Color.DIMGRAY);
+        gc.fillText(item.getName(),
+                    item.getLocationX() * xScale + 4,
+                    item.getLocationY() * yScale + 14);
+
+        if (item instanceof ItemContainer container) {
             for (Item child : container.getItems()) {
-                drawItems(child);
+                drawItems(gc, child);
             }
         }
+    }
+
+    private void drawDrone(GraphicsContext gc, Item drone) {
+        double centerX = (drone.getLocationX() + (drone.getWidth() / 2.0)) * xScale;
+        double centerY = (drone.getLocationY() + (drone.getLength() / 2.0)) * yScale;
+
+        gc.setFill(Color.ORANGE);
+        gc.fillOval(centerX - DRONE_RADIUS, centerY - DRONE_RADIUS,
+                    DRONE_RADIUS * 2, DRONE_RADIUS * 2);
+        gc.setStroke(Color.BLACK);
+        gc.strokeOval(centerX - DRONE_RADIUS, centerY - DRONE_RADIUS,
+                      DRONE_RADIUS * 2, DRONE_RADIUS * 2);
+        gc.setFill(Color.BLACK);
+        gc.fillText(drone.getName(), centerX + DRONE_RADIUS + 2, centerY + 4);
     }
 }
