@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import java.util.HashMap;
@@ -21,7 +22,7 @@ public class Controller {
     @FXML private TitledPane containerCommandList;
     @FXML private TextArea txtNodeProperties;
     @FXML private TextArea txtNotifications1;
-    
+    @FXML private Canvas farmCanvas;
     @FXML private RadioButton rbVisitItem;
     @FXML private RadioButton rbScanFarm;
     @FXML private RadioButton rbCheckPest;
@@ -42,10 +43,9 @@ public class Controller {
     
     // Root container representing the farm
     private ItemContainer farmRoot;
-    
-    // NOTE: Removed DataPersistence field
-    
+
     private TreeItem<String> currentSelectedNode;
+    private Visualization visualization;   // ⭐ visualization helper
 
     @FXML
     public void initialize() {
@@ -80,6 +80,15 @@ public class Controller {
         setupRadioButtons();
         setupCommandListeners();
         setupCommandPanes();
+        visualization = new Visualization(farmCanvas);   // ⭐ create the visualizer
+        redrawVisualization();                           // ⭐ draw the initial farm
+
+    }
+    // ⭐ Re-draw the visualization whenever the farm model changes
+    private void redrawVisualization() {
+        if (visualization != null && farmRoot != null) {
+            visualization.clearVisual(farmRoot);
+        }
     }
 
     private void initializeDataModel() {
@@ -337,6 +346,7 @@ public class Controller {
             node.setValue(name);
             notify("Renamed '" + oldName + "' to '" + name + "'");
             updateUIBasedOnSelection(node);
+            redrawVisualization();
             // NOTE: Removed saveData() call
         });
     }
@@ -368,6 +378,7 @@ public class Controller {
                 item.setLocationY(y);
                 notify("Changed location of '" + item.getName() + "' to (" + x + ", " + y + ")");
                 updateUIBasedOnSelection(currentSelectedNode);
+                redrawVisualization();
                 // NOTE: Removed saveData() call
             } catch (NumberFormatException e) {
                 showError("Invalid Input", "Please enter valid numbers for coordinates.");
@@ -438,6 +449,7 @@ public class Controller {
                 notify("Changed dimensions of '" + item.getName() + "' to " + 
                        length + "x" + width + "x" + height);
                 updateUIBasedOnSelection(currentSelectedNode);
+                redrawVisualization();
                 // NOTE: Removed saveData() call
             } catch (NumberFormatException e) {
                 showError("Invalid Input", "Please enter valid numbers for dimensions.");
@@ -506,6 +518,7 @@ public class Controller {
                 
                 notify("Added item '" + name + "' to " + container.getName());
                 updateUIBasedOnSelection(containerNode);
+                redrawVisualization();
                 // NOTE: Removed saveData() call
             } catch (NumberFormatException e) {
                 showError("Invalid Input", "Please enter valid numbers for all numeric fields.");
@@ -572,6 +585,7 @@ public class Controller {
                 
                 notify("Added container '" + name + "' to " + parentContainer.getName());
                 updateUIBasedOnSelection(parentNode);
+                redrawVisualization();
                 // NOTE: Removed saveData() call
             } catch (NumberFormatException e) {
                 showError("Invalid Input", "Please enter valid numbers for all numeric fields.");
@@ -617,7 +631,7 @@ public class Controller {
                 
                 // Clear selections
                 txtNodeProperties.clear();
-                
+                redrawVisualization();
                 // NOTE: Removed saveData() call
             }
         }
