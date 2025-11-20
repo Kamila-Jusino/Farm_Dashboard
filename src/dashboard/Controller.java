@@ -52,7 +52,7 @@ public class Controller {
     private ItemContainer farmRoot;
 
     private TreeItem<String> currentSelectedNode;
-    private Visualization visualization;   // ⭐ visualization helper
+    private Visualization visualization;   
     private Drone activeDrone;
     private Timeline droneTimeline;
     private static final double DRONE_SPEED_UNITS_PER_SECOND = 220.0;
@@ -61,7 +61,7 @@ public class Controller {
     public void initialize() {
         System.out.println("Controller initialized.");
 
-        // 🎯 MAKE TEXT AREAS READ ONLY 
+        //  MAKE TEXT AREAS READ ONLY 
         txtNodeProperties.setEditable(false);
         txtNotifications1.setEditable(false);
         
@@ -90,11 +90,11 @@ public class Controller {
         setupRadioButtons();
         setupCommandListeners();
         setupCommandPanes();
-        visualization = new Visualization(farmCanvas);   // ⭐ create the visualizer
-        redrawVisualization();                           // ⭐ draw the initial farm
+        visualization = new Visualization(farmCanvas);   
+        redrawVisualization();                           
 
     }
-    // ⭐ Re-draw the visualization whenever the farm model changes
+    
     private void redrawVisualization() {
         if (visualization != null && farmRoot != null) {
             visualization.renderFarm(farmRoot, activeDrone);
