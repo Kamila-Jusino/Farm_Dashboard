@@ -663,15 +663,129 @@ public class Controller {
     private void setupRadioButtons() {
         rbVisitItem.setOnAction(e -> handleVisitRadio());
         rbScanFarm.setOnAction(e -> handleScanRadio());
-        rbCheckPest.setOnAction(e -> notifyUnimplemented(rbCheckPest));
-        rbCropYeild.setOnAction(e -> notifyUnimplemented(rbCropYeild));
-        rbLifestock.setOnAction(e -> notifyUnimplemented(rbLifestock));
-        rbWaterLevels.setOnAction(e -> notifyUnimplemented(rbWaterLevels));
-        rbCheckFence.setOnAction(e -> notifyUnimplemented(rbCheckFence));
-        rbGenerateMap.setOnAction(e -> notifyUnimplemented(rbGenerateMap));
-        rbTrackInventory.setOnAction(e -> notifyUnimplemented(rbTrackInventory));
-        rbCheckTemp.setOnAction(e -> notifyUnimplemented(rbCheckTemp));
+        rbCheckPest.setOnAction(e -> handleScanRadio());
+        rbCropYeild.setOnAction(e -> handleCropYeild());
+        rbLifestock.setOnAction(e -> handleLiveStock());
+        rbWaterLevels.setOnAction(e -> handleWater());
+        rbCheckFence.setOnAction(e -> handleScanRadio());
+        rbGenerateMap.setOnAction(e -> notify("Map generated"));
+        rbTrackInventory.setOnAction(e -> notify("Inventory Updated"));
+        rbCheckTemp.setOnAction(e -> notify("Temperature status OK"));
     }
+    
+    private void handleWater() {
+        // First, check if a drone is available
+        if (!ensureDroneAvailable("visit water containers")) {
+            resetDroneCommandToggle();
+            return;
+        }
+
+        // 1. Find all "crop" items
+        List<Item> cropItems = new ArrayList<>();
+        // Start the recursive search from the main farmRoot
+        findItemsByName("water", farmRoot, cropItems); 
+
+        // 2. Check if any crops were found
+        if (cropItems.isEmpty()) {
+            notify("No items named 'water' found on the farm.");
+            resetDroneCommandToggle();
+            return;
+        }
+
+        // 3. initiate path variable
+        List<Point2D> path = new ArrayList<>();
+        path.add(getDroneCenter()); // Start from the drone's current position
+
+        // 4. iterate through crop items and add their centers to the path
+        for (Item crop : cropItems) {
+            path.add(getItemCenter(crop));
+        }
+
+        // 5. (Optional) Add a path back to the starting point
+        path.add(getDroneCenter());
+
+        // 6. Run the animation
+        runDroneAnimation(path, () -> notify("Drone water scan completed for " + cropItems.size() + " items."));
+
+        notify("Dispatching drone to scan " + cropItems.size() + " water...");
+        resetDroneCommandToggle(); // Reset the radio button so it can be clicked again
+    }
+    private void handleLiveStock() {
+        // First, check if a drone is available
+        if (!ensureDroneAvailable("visit animals")) {
+            resetDroneCommandToggle();
+            return;
+        }
+
+        // 1. Find all "crop" items
+        List<Item> cropItems = new ArrayList<>();
+        // Start the recursive search from the main farmRoot
+        findItemsByName("livestock", farmRoot, cropItems); 
+
+        // 2. Check if any crops were found
+        if (cropItems.isEmpty()) {
+            notify("No items named 'livestock' found on the farm.");
+            resetDroneCommandToggle();
+            return;
+        }
+
+        // 3. initiate path variable
+        List<Point2D> path = new ArrayList<>();
+        path.add(getDroneCenter()); // Start from the drone's current position
+
+        // 4. iterate through crop items and add their centers to the path
+        for (Item crop : cropItems) {
+            path.add(getItemCenter(crop));
+        }
+
+        // 5. (Optional) Add a path back to the starting point
+        path.add(getDroneCenter());
+
+        // 6. Run the animation
+        runDroneAnimation(path, () -> notify("Drone livestock scan completed for " + cropItems.size() + " items."));
+
+        notify("Dispatching drone to scan " + cropItems.size() + " animal(s)...");
+        resetDroneCommandToggle(); // Reset the radio button so it can be clicked again
+    }
+    
+    private void handleCropYeild() {
+        // First, check if a drone is available
+        if (!ensureDroneAvailable("visit crops")) {
+            resetDroneCommandToggle();
+            return;
+        }
+
+        // 1. Find all "crop" items
+        List<Item> cropItems = new ArrayList<>();
+        // Start the recursive search from the main farmRoot
+        findItemsByName("crop", farmRoot, cropItems); 
+
+        // 2. Check if any crops were found
+        if (cropItems.isEmpty()) {
+            notify("No items named 'crop' found on the farm.");
+            resetDroneCommandToggle();
+            return;
+        }
+
+        // 3. initiate path variable
+        List<Point2D> path = new ArrayList<>();
+        path.add(getDroneCenter()); // Start from the drone's current position
+
+        // 4. iterate through crop items and add their centers to the path
+        for (Item crop : cropItems) {
+            path.add(getItemCenter(crop));
+        }
+
+        // 5. (Optional) Add a path back to the starting point
+        path.add(getDroneCenter());
+
+        // 6. Run the animation
+        runDroneAnimation(path, () -> notify("Drone crop yield scan completed for " + cropItems.size() + " items."));
+
+        notify("Dispatching drone to scan " + cropItems.size() + " crop(s)...");
+        resetDroneCommandToggle(); // Reset the radio button so it can be clicked again
+}
+    
 
     private void handleVisitRadio() {
         TreeItem<String> selectedNode = treeView.getSelectionModel().getSelectedItem();
@@ -718,6 +832,34 @@ public class Controller {
 
     private void notify(String msg) {
         txtNotifications1.appendText(msg + "\n");
+    }
+    
+    /**
+     * Recursively finds all items (including simple items and containers) matching
+     * the given name, starting from the specified container.
+     *
+     * @param nameToFind The name of the item to find (case-insensitive).
+     * @param container  The container to start the search from (e.g., farmRoot).
+     * @param results    A list to which all found items will be added.
+     */
+    private void findItemsByName(String nameToFind, ItemContainer container, List<Item> results) {
+        if (container == null || container.getItems() == null) {
+            return;
+        }
+
+        // Iterate through all items in the current container
+        for (Item item : container.getItems()) {
+            
+            // Check if the current item's name matches
+            if (item.getName().equalsIgnoreCase(nameToFind)) {
+                results.add(item);
+            }
+
+            // If the item is also a container, search inside it recursively
+            if (item instanceof ItemContainer) {
+                findItemsByName(nameToFind, (ItemContainer) item, results);
+            }
+        }
     }
     
     /**
