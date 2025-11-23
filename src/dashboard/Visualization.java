@@ -32,7 +32,7 @@ public class Visualization {
         gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
 
         if (root != null) {
-            drawItems(gc, root);
+            drawItems(gc, root, 0.0, 0.0);
         }
 
         if (drone != null) {
@@ -40,25 +40,25 @@ public class Visualization {
         }
     }
 
-    private void drawItems(GraphicsContext gc, Item item) {
+    private void drawItems(GraphicsContext gc, Item item, double containerX, double containerY) {
         if (item instanceof Drone) {
-            return; // Drone is rendered as an icon only once.
+            return; 
         }
-
+        double globalX = containerX + item.getLocationX();
+        double globalY = containerY + item.getLocationY();
+        double x = globalX * xScale;
+        double y = globalY * yScale;
+        double w = item.getWidth() + xScale;
+        double h = item.getLength() * yScale;
         gc.setStroke(item instanceof ItemContainer ? Color.SLATEGRAY : Color.ROYALBLUE);
         gc.setLineWidth(item instanceof ItemContainer ? 2 : 1);
-        gc.strokeRect(item.getLocationX() * xScale,
-                      item.getLocationY() * yScale,
-                      item.getWidth() * xScale,
-                      item.getLength() * yScale);
+        gc.strokeRect(x, y, w, h);
         gc.setFill(Color.DIMGRAY);
-        gc.fillText(item.getName(),
-                    item.getLocationX() * xScale + 4,
-                    item.getLocationY() * yScale + 14);
+        gc.fillText(item.getName(), x + 4, y + 14);
 
         if (item instanceof ItemContainer container) {
             for (Item child : container.getItems()) {
-                drawItems(gc, child);
+                drawItems(gc, child, globalX, globalY);
             }
         }
     }
@@ -68,11 +68,9 @@ public class Visualization {
         double centerY = (drone.getLocationY() + (drone.getLength() / 2.0)) * yScale;
 
         gc.setFill(Color.ORANGE);
-        gc.fillOval(centerX - DRONE_RADIUS, centerY - DRONE_RADIUS,
-                    DRONE_RADIUS * 2, DRONE_RADIUS * 2);
+        gc.fillOval(centerX - DRONE_RADIUS, centerY - DRONE_RADIUS, DRONE_RADIUS * 2, DRONE_RADIUS * 2);
         gc.setStroke(Color.BLACK);
-        gc.strokeOval(centerX - DRONE_RADIUS, centerY - DRONE_RADIUS,
-                      DRONE_RADIUS * 2, DRONE_RADIUS * 2);
+        gc.strokeOval(centerX - DRONE_RADIUS, centerY - DRONE_RADIUS, DRONE_RADIUS * 2, DRONE_RADIUS * 2);
         gc.setFill(Color.BLACK);
         gc.fillText(drone.getName(), centerX + DRONE_RADIUS + 2, centerY + 4);
     }

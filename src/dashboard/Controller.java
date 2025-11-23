@@ -515,7 +515,10 @@ public class Controller {
                     showError("Invalid Values", "Price cannot be negative and dimensions must be greater than 0.");
                     return;
                 }
-
+                if (x < 0 || y < 0 || x + width > container.getWidth() || y + length > container.getLength()) {
+                	showError("Invalid Placement", "Item does not fit inside container '" + container.getName() + "'.\n" + "Items must stay completely within the container's boundaries.");
+                    return;
+                }
                 // NOTE: Assuming SimpleItem constructor exists:
                 // SimpleItem(String name, double price, double x, double y, double length, double width, double height)
                 Item newItem;
