@@ -797,8 +797,18 @@ public class Controller {
             return;
         }
 
+        // Find the Command Center container that contains the drone
+        ItemContainer commandCenter = findCommandCenterContainer(activeDrone);
+        if (commandCenter == null) {
+            showError("Command Center Not Found", "Could not find Command Center. This should not happen.");
+            return;
+        }
+
         double maxX = farmRoot.getWidth();
         double maxY = farmRoot.getLength();
+
+        // Get the center of the Command Center for return point
+        Point2D commandCenterPoint = getItemCenter(commandCenter);
 
         List<Point2D> path = new ArrayList<>();
         Point2D start = getDroneCenter();
@@ -807,9 +817,46 @@ public class Controller {
         path.add(new Point2D(maxX, 0));
         path.add(new Point2D(maxX, maxY));
         path.add(new Point2D(0, maxY));
-        path.add(start);
+        path.add(commandCenterPoint); // Return to Command Center instead of start position
 
-        runDroneAnimation(path, () -> notify("Drone scan completed."));
+        runDroneAnimation(path, () -> notify("Drone scan completed. Returned to Command Center."));
+    }
+    
+    /**
+     * Finds the Command Center container that contains the given drone.
+     * Searches recursively through the farm structure for a container named "Command Center".
+     */
+    private ItemContainer findCommandCenterContainer(Item drone) {
+        if (drone == null || farmRoot == null) {
+            return null;
+        }
+        return findCommandCenterRecursive(drone, farmRoot);
+    }
+    
+    /**
+     * Recursively searches for the Command Center container (by name) that contains the drone.
+     */
+    private ItemContainer findCommandCenterRecursive(Item drone, ItemContainer container) {
+        if (container == null) {
+            return null;
+        }
+        
+        // Check if this is the Command Center and it contains the drone
+        if ("Command Center".equalsIgnoreCase(container.getName()) && container.getItems().contains(drone)) {
+            return container;
+        }
+        
+        // Recursively search in child containers
+        for (Item item : container.getItems()) {
+            if (item instanceof ItemContainer) {
+                ItemContainer found = findCommandCenterRecursive(drone, (ItemContainer) item);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        
+        return null;
     }
 
     private void runDroneAnimation(List<Point2D> waypoints, Runnable onFinish) {
