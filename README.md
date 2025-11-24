@@ -115,13 +115,6 @@ If Eclipse does not automatically load them:
 4. Under **VM Arguments**, paste (update the path as needed):
 
 ---
-## Visuals (Coming Soon)
-This section will include:
-- Screenshots
-- UI previews
-- Optional demo GIFs or screen recordings
-
----
 
 ## Team Members
 
