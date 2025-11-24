@@ -11,11 +11,12 @@ This project is built in:
 - Java 24
 - JavaFX
 - Eclipse IDE
-- GitLab (version control)
+- GitLab 
+- SceneBuilder
 
 ---
 
-## Getting Started (For Teammates)
+## Getting Started 
 
 ### Cloning the Repository
 You can clone the project using HTTPS:
@@ -29,7 +30,7 @@ https://code.rc.uab.edu/ksjusino/farmdashboard.git
    File → Import → Git → Projects from Git → Clone URI
 2. Paste the URL above.
 3. Enter your GitLab username + access token.
-4. Select the `master` branch.
+4. Select the `main` branch.
 5. Finish to import the project into Eclipse.
 
 ---
@@ -63,7 +64,7 @@ Your changes will appear in the GitLab remote repository.
 ---
 
 ## Working With Branches (Recommended Method)
-Avoid breaking the `master` branch by creating feature branches.
+Avoid breaking the `main` branch by creating feature branches.
 
 ### To create a new branch:
 Team → Switch To → New Branch
@@ -76,7 +77,7 @@ Examples:
 ### After finishing your work:
 Create a Merge Request in GitLab:
 - Source: your branch  
-- Target: `master`  
+- Target: `main`  
 - Add a short description of what you changed.
 
 ---
@@ -91,28 +92,27 @@ These are already protected by the `.gitignore`:
 
 Only commit source code and project files, never build output.
 
----
 ## Configuring JavaFX (Required to Run the Project)
 
-This project includes a `/lib` folder in the repository containing all required JavaFX `.jar` files.
-
-### Step 1: Add the JavaFX JARs
+### Step 1: Add the JavaFX JARs  
 If Eclipse does not automatically load them:
 
-1. Right-click the project → **Build Path → Configure Build Path**
-2. Go to the **Libraries** tab  
-3. Select **Classpath → Add Jars…**  
-4. Choose all `.jar` files in:/lib
-
-5. Apply and Close
+1. Download the JavaFX SDK from https://openjfx.io  
+2. Extract it somewhere on your system (for example: `C:/javafx-sdk-24/`)  
+3. Right-click the project → **Build Path → Configure Build Path**  
+4. Go to the **Libraries** tab  
+5. Select **Classpath → Add External JARs…**  
+6. Navigate to the JavaFX SDK `lib` folder:  
+   `C:/javafx-sdk-24/lib/`  
+7. Select **all** `.jar` files inside the folder  
+8. Click **Apply and Close**
 
 ### Step 2: Add VM Arguments (Required)
-1. Right-click the project → **Run As → Run Configurations**
+
+1. Right-click the project → **Run As → Run Configurations**  
 2. Select your Java application configuration  
 3. Open the **Arguments** tab  
-4. Under **VM Arguments**, paste: 
-`--module-path lib`
-`--add-modules javafx.controls,javafx.fxml`
+4. Under **VM Arguments**, paste (update the path as needed):
 
 ---
 ## Visuals (Coming Soon)
@@ -127,10 +127,10 @@ This section will include:
 
 | Name               | Role / Contribution (TBD) |
 |--------------------|----------------------------|
-| Daniel Bockstege   | TBD |
-| Patrick Davis      | Composite  |
+| Daniel Bockstege   | UML Diagram + Radio Buttons|
+| Patrick Davis      | Composite + visulization  |
 | Hao Phung          | Animation |
-| Kamila Jusino      | Singleton + Dashboard |
+| Kamila Jusino      | Singleton + Dashboard + Functionality|
 
 Team members may update their own roles as the project progresses.
 
