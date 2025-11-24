@@ -120,7 +120,7 @@ If Eclipse does not automatically load them:
 
 | Name               | Role / Contribution (TBD) |
 |--------------------|----------------------------|
-| Daniel Bockstege   | UML Diagram + Radio Buttons|
+| Daniel Bockstege   | Radio Buttons|
 | Patrick Davis      | Composite + visulization  |
 | Hao Phung          | Animation |
 | Kamila Jusino      | Singleton + Dashboard + Functionality|
